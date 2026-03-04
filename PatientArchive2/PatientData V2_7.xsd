@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- W3C Schema for Bard EP LabSystem PRO V2.7 Patient Data -->
+<!-- Updated February 7, 2014 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" version="1.0">
+	<xs:complexType name="patientInfo">
+		<xs:sequence>
+			<xs:element name="ID" type="xs:string" />
+			<xs:element name="LastName" type="xs:string" />
+			<xs:element name="FirstName" type="xs:string" />
+			<xs:element name="MiddleInitial" type="xs:string" />
+			<xs:element name="SSN" type="xs:string" />
+			<xs:element name="Gender" type="xs:string" />
+			<xs:element name="Race" type="xs:string" />
+			<xs:element name="Physician" type="xs:string" />
+			<xs:element name="Staff" type="xs:string" />
+			<xs:element name="Symptoms" type="xs:string" />
+			<xs:element name="Diagnoses" type="xs:string" />
+      <xs:element name="DateofBirth" type="xs:string" />
+		</xs:sequence>
+		<xs:attribute name="className_" type="xs:string" />
+	</xs:complexType>
+	<xs:complexType name="recording">
+		<xs:sequence>
+			<xs:element name="FileName" type="xs:string" />
+			<xs:element name="StartTime" type="xs:dateTime" />
+			<xs:element name="StopTime" type="xs:dateTime" />
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:string" />
+		<xs:attribute name="className_" type="xs:string" />
+	</xs:complexType>
+	<xs:complexType name="recordingList">
+		<xs:sequence>
+			<xs:element name="Recording" type="recording" minOccurs="0" maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attribute name="numberOfRecordings" type="xs:nonNegativeInteger" />
+		<xs:attribute name="className_" type="xs:string" />
+	</xs:complexType>
+	<xs:complexType name="ppeChild">
+		<xs:all>
+			<xs:element name="Comment" type="xs:string" minOccurs="0" />
+			<xs:element name="DetailList" type="detailList" minOccurs="0" />
+			<xs:element name="Children" type="ppeChildren" minOccurs="0" /> 
+		</xs:all>
+		<xs:attribute name="ppeType" type="xs:string" />
+		<xs:attribute name="name" type="xs:string" />
+		<xs:attribute name="id" type="xs:int" />
+		<xs:attribute name="time" type="xs:dateTime" />
+		<xs:attribute name="recordingId" type="xs:int" />
+		<xs:attribute name="page" type="xs:int" />
+		<xs:attribute name="scrollRate" type="xs:int" />
+		<xs:attribute name="className_" type="xs:string" />
+	</xs:complexType>
+	<xs:complexType name="ppeChildren">
+		<xs:sequence>
+		<xs:element name="Child" type="ppeChild" minOccurs="0" maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attribute name="numberOfChildren" type="xs:nonNegativeInteger" />
+		<xs:attribute name="className_" type="xs:string" />
+	</xs:complexType>
+	<xs:complexType name="intervalGroup">
+		<xs:all>
+			<xs:element name="Interval" type="interval" minOccurs="1" />
+		</xs:all>
+		<xs:attribute name="name" type="xs:string" />
+		<xs:attribute name="id" type="xs:positiveInteger" />
+		<xs:attribute name="numberOfIntervals" type="xs:nonNegativeInteger" />
+		<xs:attribute name="className_" type="xs:string" />
+	</xs:complexType>
+	<xs:complexType name="detailList">
+		<xs:all>
+			<xs:element name="Detail" type="detail" minOccurs="0" />
+			<xs:element name="IntervalGroup" type="intervalGroup" minOccurs="0" />
+		</xs:all>
+		<xs:attribute name="numberOfDetails" type="xs:nonNegativeInteger" />
+		<xs:attribute name="className_" type="xs:string" />
+	</xs:complexType>
+	<xs:complexType name="detail">
+		<xs:sequence>
+			<xs:element name="Value" type="xs:string" />
+		</xs:sequence>
+		<xs:attribute name="name" type="xs:string" />
+		<xs:attribute name="id" type="xs:positiveInteger" />
+		<xs:attribute name="className_" type="xs:string" />
+	</xs:complexType>
+	<xs:complexType name="interval">
+		<xs:sequence>
+			<xs:element name="Value" type="xs:int" />
+		</xs:sequence>
+		<xs:attribute name="name" type="xs:string" />
+		<xs:attribute name="id" type="xs:int" />
+		<xs:attribute name="time" type="xs:dateTime" />
+		<xs:attribute name="className_" type="xs:string" />
+	</xs:complexType>
+	<xs:element name="Patient">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="PatientInfo" type="patientInfo" />
+        <!--<xs:element name="ren" type="ppeChildren" minOccurs="0" /> -->
+				<xs:element name="RecordingList" type="recordingList" />
+			</xs:sequence>
+			<xs:attribute name="name" type="xs:string" />
+			<xs:attribute name="id" type="xs:positiveInteger" />
+			<xs:attribute name="time" type="xs:dateTime" />
+			<xs:attribute name="dataDirectory" type="xs:string" />
+			<xs:attribute name="archiveStatus" type="xs:string" />		
+			<xs:attribute name="archivedDate" type="xs:dateTime"/>
+			<xs:attribute name="selArchiveRecordLength_high" type="xs:string"/>
+			<xs:attribute name="selArchiveRecordLength_low" type="xs:string"/>			<xs:attribute name="className_" type="xs:string" />
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PatientData">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Patient" />
+			</xs:sequence>
+			<xs:attribute name="version" type="xs:string" />
+			<xs:attribute name="appVersion" type="xs:string" />
+			<xs:attribute name="schemaFile" type="xs:string" />
+			<xs:attribute name="institute" type="xs:string"  />
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
